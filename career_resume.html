@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경력기술서 — NamSeonw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --paper: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #64748b;
+    --line: #e5e7eb;
+    --line-2: #eef0f3;
+    --accent: #1e3a8a;
+    --accent-2: #4f46e5;
+    --soft: #eef2ff;
+    --tag-bg: #f1f5f9;
+    --tag-ink: #1e293b;
+    --highlight: #fef3c7;
+    --good: #047857;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.05);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.88em; }
+
+  .page {
+    max-width: 1080px;
+    margin: 32px auto;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  /* ───── Header ───── */
+  header.hero {
+    padding: 48px 56px 36px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    position: relative;
+  }
+  header.hero::after {
+    content: '';
+    position: absolute; right: -80px; top: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(closest-side, rgba(99,102,241,.35), transparent 70%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    color: rgba(255,255,255,.65); margin-bottom: 12px;
+  }
+  h1.name {
+    font-size: 40px; font-weight: 700; margin: 0 0 8px;
+    letter-spacing: -0.025em;
+  }
+  .tagline {
+    font-size: 16px; color: rgba(255,255,255,.85);
+    font-weight: 400; max-width: 720px;
+  }
+  .hero-meta {
+    display: flex; gap: 28px; flex-wrap: wrap;
+    margin-top: 28px;
+    font-size: 13px; color: rgba(255,255,255,.75);
+  }
+  .hero-meta span strong { color: #fff; font-weight: 500; }
+
+  /* ───── Summary stats ───── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat {
+    background: var(--paper);
+    padding: 22px 24px;
+    text-align: left;
+  }
+  .stat .n {
+    font-size: 26px; font-weight: 700; color: var(--accent);
+    letter-spacing: -0.02em; line-height: 1.1;
+  }
+  .stat .l {
+    font-size: 12px; color: var(--ink-3); margin-top: 4px;
+    letter-spacing: .02em;
+  }
+
+  /* ───── Body layout ───── */
+  .body {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+  }
+  aside.sidebar {
+    padding: 36px 28px 36px 56px;
+    border-right: 1px solid var(--line);
+    background: linear-gradient(180deg, #fafbfc 0%, #f6f7f9 100%);
+  }
+  main.content {
+    padding: 36px 56px 56px 36px;
+  }
+
+  /* ───── Sidebar sections ───── */
+  .sec-title {
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+    margin: 28px 0 12px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .sec-title:first-child { margin-top: 0; }
+
+  .skill-group { margin-bottom: 18px; }
+  .skill-group h4 {
+    font-size: 12.5px; font-weight: 600; margin: 0 0 6px; color: var(--ink-2);
+  }
+  .skill-group p {
+    font-size: 12px; line-height: 1.55; color: var(--ink-3); margin: 0;
+  }
+
+  .domains { list-style: none; padding: 0; margin: 0; }
+  .domains li {
+    font-size: 12.5px; color: var(--ink-2);
+    padding: 6px 0; border-bottom: 1px dashed var(--line-2);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .domains li:last-child { border-bottom: none; }
+  .domains li .c { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  /* ───── Main content ───── */
+  .section-head {
+    font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+    margin: 0 0 24px;
+  }
+  .company {
+    margin-bottom: 8px;
+  }
+  .company .name {
+    font-size: 22px; font-weight: 700; color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .company .role {
+    font-size: 13px; color: var(--ink-3); margin-top: 2px;
+  }
+  .company .role .dot { margin: 0 8px; color: var(--line); }
+
+  /* ───── Project card ───── */
+  .project {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 20px 0;
+    overflow: hidden;
+    background: var(--paper);
+    transition: box-shadow .15s ease;
+  }
+  .project:hover { box-shadow: 0 4px 16px rgba(15,23,42,.06); }
+  .project header {
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--line-2);
+    background: linear-gradient(180deg, #fcfcfd 0%, #fafbfc 100%);
+  }
+  .project .ptitle {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .project h3 {
+    font-size: 17px; font-weight: 700; margin: 0; color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .project .period {
+    font-size: 12.5px; color: var(--ink-3); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .project .period strong {
+    color: var(--accent-2); font-weight: 600;
+  }
+  .badges {
+    margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 11px; padding: 3px 9px; border-radius: 999px;
+    background: var(--soft); color: var(--accent);
+    font-weight: 500; letter-spacing: -0.005em;
+  }
+  .badge.solo { background: #fef3c7; color: #92400e; }
+  .badge.lead { background: #d1fae5; color: #065f46; }
+  .badge.team { background: #e0e7ff; color: #3730a3; }
+
+  .pbody { padding: 18px 22px 4px; }
+  .row { margin-bottom: 14px; }
+  .row .label {
+    display: inline-block; min-width: 52px;
+    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+    margin-right: 10px; vertical-align: top;
+  }
+  .row .content {
+    display: inline; font-size: 13.5px; color: var(--ink-2);
+  }
+  .impact {
+    background: linear-gradient(90deg, #fef3c7 0%, rgba(254,243,199,0) 60%);
+    padding: 10px 14px; border-left: 3px solid #f59e0b;
+    border-radius: 4px;
+    font-size: 13.5px; line-height: 1.6;
+    margin: 4px 0 16px;
+  }
+  ul.roles {
+    list-style: none; padding: 0; margin: 4px 0 12px;
+  }
+  ul.roles li {
+    position: relative; padding: 5px 0 5px 16px;
+    font-size: 13px; color: var(--ink-2); line-height: 1.6;
+  }
+  ul.roles li::before {
+    content: ''; position: absolute; left: 0; top: 14px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent-2);
+  }
+  ul.roles li code, .row .content code {
+    background: var(--tag-bg); padding: 1px 6px; border-radius: 4px;
+    color: var(--tag-ink); font-size: 11.5px;
+  }
+  .tech {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 12px 22px 18px;
+    border-top: 1px dashed var(--line-2);
+    background: #fafbfc;
+  }
+  .tech-group {
+    display: inline-flex; gap: 5px; align-items: center;
+    margin-right: 14px;
+  }
+  .tech-group .gname {
+    font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11.5px; padding: 3px 8px;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 5px; color: var(--tag-ink);
+    font-weight: 500;
+  }
+  .tag.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ───── Compact card for minor projects ───── */
+  .project.compact .pbody { padding-top: 10px; padding-bottom: 0; }
+  .project.compact .impact { margin-bottom: 10px; }
+  .project.compact ul.roles { display: none; }
+
+  /* ───── Skills section ───── */
+  h2.h-section {
+    font-size: 18px; font-weight: 700; margin: 36px 0 12px;
+    color: var(--ink); letter-spacing: -0.015em;
+    padding-bottom: 10px; border-bottom: 2px solid var(--ink);
+  }
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .skill-card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #fff;
+  }
+  .skill-card h4 {
+    font-size: 13px; font-weight: 700; margin: 0 0 6px;
+    color: var(--accent); letter-spacing: -0.01em;
+  }
+  .skill-card p {
+    font-size: 12.5px; color: var(--ink-2); margin: 0; line-height: 1.6;
+  }
+
+  footer.foot {
+    padding: 20px 56px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--ink-3);
+    text-align: right;
+    background: #fafbfc;
+  }
+
+  /* ───── Print ───── */
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .page { box-shadow: none; margin: 0; max-width: none; border-radius: 0; }
+    .project { break-inside: avoid; page-break-inside: avoid; }
+    header.hero { padding: 24px 32px; }
+    aside.sidebar, main.content { padding: 24px 32px; }
+    .project:hover { box-shadow: none; }
+  }
+
+  @media (max-width: 900px) {
+    .body { grid-template-columns: 1fr; }
+    aside.sidebar { border-right: none; border-bottom: 1px solid var(--line); padding: 28px 24px; }
+    main.content { padding: 24px; }
+    header.hero { padding: 32px 24px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .skill-grid { grid-template-columns: 1fr; }
+    footer.foot { padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <header class="hero">
+    <div class="eyebrow">CAREER PORTFOLIO · 2026</div>
+    <h1 class="name">남선우 <span style="font-weight:300; opacity:.8;">/ NamSeonw</span></h1>
+    <p class="tagline">
+      Backend Engineer · 풀스택 · AI / 외부 API / 인프라까지 영역을 확장해 온 6년차 백엔드 개발자
+    </p>
+    <div class="hero-meta">
+      <span><strong>경력 6년</strong> · 2020-06 ~ 2026-05</span>
+      <span><strong>주력</strong> Python / Django · Java / Spring</span>
+      <span><strong>이메일</strong> skatjsdn44@naver.com</span>
+      <span><strong>GitHub</strong> github.com/NamSeonw</span>
+    </div>
+  </header>
+
+  <!-- ═══════════ STATS ═══════════ -->
+  <div class="stats">
+    <div class="stat"><div class="n">11</div><div class="l">정리된 프로젝트</div></div>
+    <div class="stat"><div class="n">5,074</div><div class="l">개인 커밋 (합산)</div></div>
+    <div class="stat"><div class="n">9 / 11</div><div class="l">단독·1위 contributor</div></div>
+    <div class="stat"><div class="n">5년</div><div class="l">메인 SaaS 운영 (QuickFinder)</div></div>
+  </div>
+
+  <!-- ═══════════ BODY ═══════════ -->
+  <div class="body">
+
+    <!-- ───── Sidebar ───── -->
+    <aside class="sidebar">
+
+      <div class="sec-title">Core Skills</div>
+
+      <div class="skill-group">
+        <h4>Backend</h4>
+        <p>Python / Django(1.9–5.2) · DRF · SimpleJWT · Java / Spring MVC · egovframework · MyBatis · Node.js / Express · Sequelize</p>
+      </div>
+      <div class="skill-group">
+        <h4>Async &amp; Realtime</h4>
+        <p>Django Channels(ASGI) · Daphne · WebSocket · asyncio · Celery 5 + Redis · APScheduler · `database_sync_to_async`</p>
+      </div>
+      <div class="skill-group">
+        <h4>AI / ML</h4>
+        <p>gensim Doc2Vec/Item2Vec · PyTorch (Rasch IRT · FC) · scikit-learn · librosa / nptdms · Google Vision OCR · KeyBERT(MMR)</p>
+      </div>
+      <div class="skill-group">
+        <h4>Data &amp; DB</h4>
+        <p>MySQL · MSSQL · MongoDB(edX modulestore) · raw SQL + CTE + GROUP_CONCAT · managed=False · *Hist 이력 패턴</p>
+      </div>
+      <div class="skill-group">
+        <h4>Integration</h4>
+        <p>Payple · popbill · NICE / Kakao 본인인증 · RTZR Vito STT · DeepL · paramiko SSH · FFmpeg · EOS blockchain (eosjs)</p>
+      </div>
+      <div class="skill-group">
+        <h4>Infra &amp; Ops</h4>
+        <p>nginx · ModSecurity (WAF) · 자체 LB · gunicorn / Daphne / uWSGI · Docker · PM2 · Jenkins · fabric · NCP gov-cloud</p>
+      </div>
+
+      <div class="sec-title">Domain</div>
+      <ul class="domains">
+        <li>교육 / LMS<span class="c">4</span></li>
+        <li>B2B SaaS · 결제·정산<span class="c">1</span></li>
+        <li>AI · OCR · 음성<span class="c">3</span></li>
+        <li>데이터 어노테이션<span class="c">1</span></li>
+        <li>블록체인 배치<span class="c">1</span></li>
+        <li>기관 홈페이지 / CMS<span class="c">1</span></li>
+      </ul>
+
+      <div class="sec-title">Strength</div>
+      <div class="skill-group">
+        <h4>0 → 1 + 운영까지</h4>
+        <p>9개 프로젝트에서 단독 또는 1위 contributor. 신규 구축 → 5년 운영 → 부채 정리 / 테스트 도입까지 단일 책임 경험.</p>
+      </div>
+      <div class="skill-group">
+        <h4>영역 확장</h4>
+        <p>풀스택 어드민 → B2B SaaS 운영 → AI · OCR · STT · WAF / LB 인프라까지 영역 확장.</p>
+      </div>
+
+    </aside>
+
+    <!-- ───── Main ───── -->
+    <main class="content">
+
+      <div class="section-head">Experience</div>
+
+      <div class="company">
+        <div class="name">(주) 코테크시스템</div>
+        <div class="role">Backend Engineer <span class="dot">●</span> 2020. 06 ~ 현재</div>
+      </div>
+
+      <!-- ═══════════ QUICKFINDER ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>QuickFinder — 택배 송장 + CCTV 영상 조회 B2B SaaS</h3>
+            <div class="period">2021. 04 ~ 현재 · <strong>약 5년</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge lead">메인 개발자</span>
+            <span class="badge">admin 82.9% · user 78.9%</span>
+            <span class="badge">3,176 commits</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            <strong>본사 · 대리점 · 파트너 · 가맹점</strong> 4계층 B2B SaaS를 0 → 1 신규 구축 후 5년간 양 브랜치(admin + user) 전체 커밋의 약 <strong>80% (3,176 / 3,956)</strong> 를 단독 작성. 결제 · 정산 · 디바이스 통신 · 인프라까지 단일 책임으로 운영.
+          </div>
+          <ul class="roles">
+            <li>Django + DRF 기반 admin(본사 백오피스) + user(가맹점·대리점 웹) 풀스택 단독 설계·구현</li>
+            <li><strong>Payple REST API 직접 통합 정기결제</strong> — auth → payment → 결과 분기 → 세금계산서 → 마일리지 차감, 결제 단계별 사용자 정의 예외 + 실패 재처리 로직 구현</li>
+            <li><strong>popbill SDK 전자세금계산서/현금영수증 자동 발행</strong>, 대리점 수수료 정산(중복/반복/대상별 할인 분기), <code>round()</code> banker's rounding 회피용 <code>roundUp</code> 직접 구현</li>
+            <li><strong>APScheduler 30+ 배경 잡</strong> — 정기결제, VOD 라이프사이클(원본 → 서비스 → 백업 → 삭제), CCTV 에러 체크, 알림톡, 파트너 바코드</li>
+            <li>외부 디바이스(CCTV / NVR / 현장 PC) 용 <strong>JWT REST API</strong> 단독 설계 — 토큰 발급/검증/리프레시, NVR · FTP · 디바이스 · 영상 · 에러로그 엔드포인트 (SimpleJWT 커스텀 페이로드)</li>
+            <li>paramiko SSH로 NVR/CCTV 디바이스 접속, FFmpeg subprocess 영상 복사·캡처</li>
+            <li><strong>자체 API gateway 도입 (2024)</strong> — admin에서 외부 API 정의를 메타데이터로 등록·매핑·테스트하는 기능 신규 개발</li>
+            <li><strong>WAF 구축 (ModSecurity + nginx) + 자체 LB</strong> 직접 구성 (매니지드 미사용)</li>
+            <li>5년차 운영 시스템에 <strong>Django TestCase 도입 + 부채 정리 단독 주도</strong> — <code>REFACTOR_PROGRESS.md</code> / <code>TEST_PROGRESS.md</code> 로드맵 운영</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Python</span>
+          <span class="tag">Django 2.2 → 3.2</span>
+          <span class="tag">DRF</span>
+          <span class="tag">SimpleJWT</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">MSSQL</span>
+          <span class="tag">APScheduler</span>
+          <span class="tag">Payple</span>
+          <span class="tag">popbill</span>
+          <span class="tag">paramiko · FFmpeg</span>
+          <span class="tag">nginx + ModSecurity</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ WEB OCR ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>Web OCR → 외부 OCR API 서비스 (TOPIK 답안지 특화)</h3>
+            <div class="period">2025. 09 ~ 현재 · <strong>8개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge solo">단독 100%</span>
+            <span class="badge">PoC → 외부 서비스 전환</span>
+            <span class="badge">ocr.kotech.kr 운영</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            내부 OCR 비교 평가 PoC(Google Vision vs PaddleOCR)에서 Google Vision 채택 후 외부 OCR API 서비스로 단독 진화. <strong>TOPIK 답안지 도메인 특화</strong>로 한국어능력시험 쓰기 영역 자동 채점 파이프라인 확보.
+          </div>
+          <ul class="roles">
+            <li>Google Cloud Vision API 기반 OCR 파이프라인 단독 설계 (Service Account, <code>language_hints=["ko"]</code>)</li>
+            <li><strong>API 토큰 인증 + 요청 히스토리 전수 기록</strong> — 성공/실패 모두 적재해 통계·디버깅 활용. 확장자 화이트리스트만 검증(MIME 미신뢰)</li>
+            <li>TOPIK 시험지 전용 처리기 <code>TopikDocumentProcessor</code> — 앞/뒷면 응답 키 자동 매핑(51_1·51_2·52_1·52_2·53 vs 54)</li>
+            <li>OpenCV 전처리 파이프라인 — 영역 검출 · perspective transform · skew 보정 · 템플릿 매칭 · 중복 박스 제거</li>
+            <li>editdistance(Levenshtein) 기반 <strong>CER / WER / Character Accuracy 직접 구현</strong>, 한글 NFC 정규화로 자모 결합 오차 회피</li>
+            <li>Django Management Command + <code>EmailMultiAlternatives</code> 로 월 2회(1·15일) 사용 통계 이메일 자동 발송 (HTML 인라인 막대그래프)</li>
+            <li>PIL 텍스트 회전 렌더링, PDF 입력(<code>pypdfium2</code>), 라이트박스 뷰어(마우스 커서 중심 휠 줌)</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Python</span>
+          <span class="tag">Django 5.2</span>
+          <span class="tag">Google Vision API</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Pillow</span>
+          <span class="tag">pypdfium2</span>
+          <span class="tag">editdistance</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ 숭실 ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>숭실대학교 한국기독교문화연구원 홈페이지</h3>
+            <div class="period">2025. 03 ~ 현재 · <strong>1년 2개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge lead">1위 contributor 59.4%</span>
+            <span class="badge">173 / 291 commits</span>
+            <span class="badge">Java · egovframework</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            숭실대학교 한국기독교문화연구원 공개 홈페이지를 <strong>0 → 1 신규 구축</strong>. 백엔드 + JSP 통합 메인 개발자.
+          </div>
+          <ul class="roles">
+            <li>Java egovframework(전자정부 표준프레임워크) + Spring MVC + MyBatis 기반 공개페이지 모듈 단독 신규 개발</li>
+            <li><strong>분산된 게시판 컨트롤러 3개를 <code>com.BoardController</code> 하나로 통합 리팩토링 주도</strong> — 신규 게시판 추가 시 매퍼/JSP만 추가하는 구조 개선, 갤러리도 동일 패턴으로 통합</li>
+            <li>디지털 아카이브(한국기독교자료센터) 검색 시스템 — 9개 카테고리 · 동적 SQL 페이징 · PDF 인라인 뷰어</li>
+            <li>다중 파일 첨부(List 컬렉션) + 이전/다음 글 네비게이션 공지(Notice) 시스템 단독 신규 개발</li>
+            <li>local · local-mac · dev · prod 4환경 분리, jasypt 암호화, log4j2 환경별 설정</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Java</span>
+          <span class="tag">Spring MVC</span>
+          <span class="tag">egovframework 4.x</span>
+          <span class="tag">MyBatis</span>
+          <span class="tag">JSP · JSTL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Maven multi-module</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ LG U+ ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>LG U+ AI 번역 베타 시스템 (PoC)</h3>
+            <div class="period">2025. 08 ~ 2025. 10 · <strong>2개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge solo">단독 100%</span>
+            <span class="badge">Django Channels</span>
+            <span class="badge">RTZR + DeepL + Google</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            LG U+ 의뢰 <strong>실시간 음성 → 텍스트 → 다국어 번역 PoC</strong>를 단독으로 0 → 1 구축. Backend(Django Channels) + Frontend + 외부 API 3종 전부 단독.
+          </div>
+          <ul class="roles">
+            <li>Django Channels(ASGI) + Daphne 기반 WebSocket 실시간 STT 스트리밍 아키텍처 설계</li>
+            <li><code>AsyncWebsocketConsumer</code> + <code>asyncio.Queue</code> + sender/receiver gather 양방향 처리, EOS 종료 시그널</li>
+            <li><strong>세션 기반 STT 토큰 캐싱</strong> — 만료 전 재사용 + 자동 재발급으로 동시 연결 안전 + API 호출 비용 최소화</li>
+            <li>DeepL SDK / Google Translate REST API 동일 인터페이스 통합, radio 단일 선택 + <code>trans_engine</code> 결과 누적 비교</li>
+            <li>오디오 청크(8 kHz 16-bit PCM) → WAV 병합 + 첨부파일 등록 파이프라인</li>
+            <li><code>database_sync_to_async</code> + <code>F/Coalesce/Concat</code>으로 race-free UPDATE 누적</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Python</span>
+          <span class="tag">Django 5.2 Channels</span>
+          <span class="tag">Daphne</span>
+          <span class="tag">WebSocket · asyncio</span>
+          <span class="tag">RTZR Vito STT</span>
+          <span class="tag">DeepL · Google Translate</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ KISTI ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>KISTI Sound AI 학습 / 평가 플랫폼</h3>
+            <div class="period">2024. 10 ~ 2025. 02 · <strong>4개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge lead">1위 contributor 51%</span>
+            <span class="badge">351 / 688 commits · 7인 팀</span>
+            <span class="badge">Celery + APScheduler</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            음향 AI 학습/평가 플랫폼 메인 백엔드를 단독 담당. <strong>데이터 수집 → 자동 변환 · 검증 · 라벨링 → 원격 GPU 학습 → 결과 시각화</strong> 풀스택 파이프라인 구축.
+          </div>
+          <ul class="roles">
+            <li>TDMS(NI LabVIEW) → WAV 자동 변환 + librosa 기반 파일 검증(샘플레이트/볼륨/채널/길이) <strong>12종 에러 코드 체계 설계</strong></li>
+            <li><strong>Celery 5 + Redis</strong> 로 장시간 AI 학습 비동기 처리, APScheduler 별도 운영으로 10분 주기 모니터링 잡 3종 운영</li>
+            <li>분류(Classification) + 소음제거(Noise Reduction) 두 AI 모델 통합 — 모델별 <code>@shared_task</code> 4개로 학습/평가 자동화</li>
+            <li>paramiko SSH + subprocess로 원격 GPU 서버 docker 명령 실행 후 <code>output.json</code> 파싱 → DB 적재</li>
+            <li>scikit-learn 기반 Precision / Recall / F1 / Accuracy + macro · weighted average 평가 지표 직접 구현</li>
+            <li>30 + 47 + 20 view 풀스택 — 모델 / 데이터셋 / 하이퍼파라미터 어드민 UI 단독 구현</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Python</span>
+          <span class="tag">Django 4.2 · DRF</span>
+          <span class="tag">Celery 5 + Redis</span>
+          <span class="tag">APScheduler · Flower</span>
+          <span class="tag">librosa · nptdms</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">paramiko · Docker</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ KICE ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>KICE 형성평가 시스템 (K-12)</h3>
+            <div class="period">2023. 03 ~ 2024. 01 · <strong>10개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge team">5인 팀 · 288 commits</span>
+            <span class="badge">시험 실시 / 답안 / 성장기록</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            한국교육과정평가원 K-12 형성평가 — <strong>시험 라이프사이클(출제 → 실시 → 응시 → 채점 → 결과 → 성장기록)</strong> 풀스택 구현. 운영 안정화 단계에 dead code 약 2만 라인 정리 주도.
+          </div>
+          <ul class="roles">
+            <li>28개 평가 도메인 모델 운영 — <strong>모든 마스터에 <code>*Hist</code> 이력 테이블 1:1 매칭</strong> (감사 / 개인정보 변경 추적)</li>
+            <li>학생 성장 기록 시각화 + 약점 단원별 학습 도움말 자동 추천 (<code>my_level_of_learning</code>)</li>
+            <li><strong>NICE 체크플러스(CPClient) 본인인증을 별도 Flask 앱으로 격리</strong> 운영, Django 본 앱과 콜백 연동</li>
+            <li>QR 코드 학생 로그인 — 시험장 빠른 입장 UX</li>
+            <li>오프라인 시험 결과 / 부분점수 엑셀 일괄 업로드(<code>openpyxl</code>) 처리</li>
+            <li>2023-11~12월 5차에 걸친 dead code 2만+ 라인 제거, 모듈 rename 등 운영 안정화</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Python</span>
+          <span class="tag">Django 3.1</span>
+          <span class="tag">Flask 2 (격리)</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">NICE CheckPlus</span>
+          <span class="tag">django-hosts</span>
+          <span class="tag">Jenkins · fabric</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ Bodyfriend ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>Bodyfriend e-Learning 플랫폼</h3>
+            <div class="period">2022. 01 ~ 2023. 06 · <strong>1년 5개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge lead">1위 contributor 29%</span>
+            <span class="badge">325 / 1,117 · 9인 팀</span>
+            <span class="badge">Java · Spring</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            바디프랜드 e-Learning LMS의 <strong>강좌 도메인 핵심 설계자</strong> — 컨트롤러 52회 · 매퍼 45회 · 폼 52회 수정. 9명 팀에서 최다 코드 기여자.
+          </div>
+          <ul class="roles">
+            <li>Spring MVC 4 + eGovFramework + MyBatis + JSP 풀스택 — 강좌 도메인 단독 (22 엔드포인트)</li>
+            <li>강좌 ↔ 과정 개강 ↔ 차시 ↔ 컨텐츠 풀(시험·과제·설문·이수증·VOD) 4단계 모델링</li>
+            <li>수강 신청 워크플로우 + 자동/수동 승인 + 학습 진척 트래킹</li>
+            <li>MyBatis 동적 SQL로 강좌 목록 페이징 — 서브쿼리 + 3-depth 카테고리 동적 concat</li>
+            <li>VOD 플레이어 통합(next video, full screen, 외부 영상 미리보기), 강좌 복사 기능</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Java</span>
+          <span class="tag">Spring MVC 4</span>
+          <span class="tag">eGovFramework 3.8</span>
+          <span class="tag">MyBatis</span>
+          <span class="tag">JSP · jQuery · DataTables</span>
+          <span class="tag">MySQL · Maven (war)</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ NIA3 ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>NIA3 스토리 어노테이션 도구</h3>
+            <div class="period">2022. 08 ~ 2022. 10 · <strong>2.5개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge">130 commits · 4인 협업</span>
+            <span class="badge">자체 키보드 네비게이션</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            한국지능정보사회진흥원 데이터 구축 사업용 시나리오 어노테이션 도구를 <strong>풀스택 단독 셋업</strong> 후 4인 협업으로 공동 출시.
+          </div>
+          <ul class="roles">
+            <li>Django 4.0 + AbstractBaseUser 커스텀 인증 + 사용자 타입별(worker/checker/manager) 동적 메뉴 트리</li>
+            <li>스프레드시트형 어노테이션 UI — <strong>CTE + MySQL <code>@rownum</code> + GROUP_CONCAT + 5+ LEFT JOIN</strong> 으로 unit 그룹 평탄화</li>
+            <li><strong>자체 키보드 네비게이션 JS 라이브러리</strong> 단독 구현 — 셀 간 방향키/엔터 이동, 마우스 없이 작업 가능</li>
+            <li>스토리 그래프 데이터 모델링 — <code>TbContext</code>(스크립트 간 인과 m:n) + <code>TbAttributeMapped</code>(polymorphic 매핑)</li>
+            <li>2단계 검수 워크플로우(작업자 → 검수자 → 매니저) + 모든 액션 활동 로그 자동 적재</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Python</span>
+          <span class="tag">Django 4.0</span>
+          <span class="tag">MySQL (CTE · @rownum)</span>
+          <span class="tag">jQuery · 자체 JS</span>
+          <span class="tag">openpyxl</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ EOS ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>EOS 블록체인 — Yes24 작품 거래 배치</h3>
+            <div class="period">2022. 05 ~ 2022. 07 · <strong>3개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge solo">단독 100%</span>
+            <span class="badge">Node.js · EOS</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            Yes24 작품을 EOS 블록체인에 등록·거래하는 <strong>배치 시스템을 Node.js 기반으로 단독 신규 구축</strong>. NFT 분할 소유(piece) 거래.
+          </div>
+          <ul class="roles">
+            <li>eosjs SDK + eosjs-ecc로 트랜잭션 작성·서명·broadcast, 사용자 EOS 계정 자동 생성 + 키페어 발급</li>
+            <li>10초 주기 배치로 원천 트랜잭션 polling 후 <strong>action_id 5종 state machine 분기</strong></li>
+            <li><strong>DB ↔ 블록체인 일관성 검증</strong> — broadcast 전 양쪽 잔액 cross-check, 불일치 시 stop</li>
+            <li>Sequelize transaction + EOS broadcast 원자성 보장 (eventual consistency 회피)</li>
+            <li>32개 에러 코드 enum + DB 적재로 사후 분석</li>
+            <li>EOS account name 12자 제약 우회 — serial 숫자를 알파벳으로 치환 인코딩</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Node.js 10</span>
+          <span class="tag">Express 4</span>
+          <span class="tag">Sequelize 6</span>
+          <span class="tag">eosjs · eosjs-ecc</span>
+          <span class="tag">PM2</span>
+          <span class="tag">MySQL · 듀얼 DB</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ KiceBook ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>KiceBook AI 도서 추천 시스템</h3>
+            <div class="period">2021. 05 ~ 2024. 11 · <strong>3년 6개월 (산발적)</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge solo">단독 100% (153/153)</span>
+            <span class="badge">AI / ML</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            초·중등 학생 대상 AI 도서 추천 백엔드를 <strong>단독 풀스택 개발</strong>. 하이브리드 추천 + IRT + 자동 채점 모델까지 자체 구축.
+          </div>
+          <ul class="roles">
+            <li><strong>Doc2Vec(콘텐츠) + Item2Vec(협업) + CategoryVector 하이브리드 추천</strong> 직접 구현 — alpha · beta 게인 조합</li>
+            <li>gensim 학습 파이프라인 + <code>CallbackAny2Vec</code> 콜백으로 epoch 손실 모니터링 + best model 자동 저장</li>
+            <li>학년별 분리 모델 운영 (학생 3 / 4 / 5 / 6 + 교사 t3~t6), 일자별 모델 버전 관리</li>
+            <li>KeyBERT 스타일 키워드 추출 직접 구현 — MMR + Max Sum Similarity로 다양성 최적화</li>
+            <li>PyTorch <strong>Rasch IRT 모델</strong> (Bias / Beta 분리)로 문항 난이도 + 사용자 능력 추정, 5-layer FC 자동 채점</li>
+            <li>한국어 NLP — mecab-ko · hanja · Levenshtein, DRF + threading 비동기 학습, NAVER 정부 클라우드 운영</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Python</span>
+          <span class="tag">Django 2.2 · DRF</span>
+          <span class="tag">gensim 4</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">mecab-ko · hanja</span>
+          <span class="tag">NCP gov-cloud</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ K-MOOC ═══════════ -->
+      <div class="project">
+        <header>
+          <div class="ptitle">
+            <h3>K-MOOC 플랫폼 (어드민 + Open edX LMS)</h3>
+            <div class="period">2020. 06 ~ 2021. 03 · <strong>9개월</strong></div>
+          </div>
+          <div class="badges">
+            <span class="badge">380 commits</span>
+            <span class="badge">자체 어드민 + Open edX 양방향</span>
+          </div>
+        </header>
+        <div class="pbody">
+          <div class="impact">
+            국가평생교육진흥원 K-MOOC의 <strong>자체 어드민 + Open edX 포크 LMS</strong> 두 거대 코드베이스를 양방향 풀스택으로 작업.
+          </div>
+          <ul class="roles">
+            <li><strong>강좌 품질 검수 시스템 모듈 단독 구축</strong> — 12 DB 모델 · 10단계 워크플로우 · 4역할 권한 분기 · django-crontab 자동 메일</li>
+            <li>검수위원 자동 배정 알고리즘 — 이해상충 회피(본인 기관 제외) + 부하 분산(미배정 위원 우선)</li>
+            <li>카카오 SDK + NICE 본인인증 풀스택 통합 — 회원가입/계정/이메일 찾기 3개 시나리오, 단일 인증 fallback, 전화번호 <code>pbkdf2_sha256</code> 단방향 해싱</li>
+            <li>AI 강좌 이수체계도 신규 모듈 풀스택 (어드민 CRUD + LMS <code>vis.js</code> 그래프 렌더링)</li>
+            <li><strong>MongoDB modulestore 4-depth 재귀 트래버스</strong>로 edX 강좌 영상 xblock 직접 추출 (표준 API 한계 우회)</li>
+            <li>학점은행 외부 REST API (<code>cb.kmooc.kr</code>) 연동, Studio CMS에 한국형 강좌 분류 체계 신규 추가</li>
+            <li>공공기관 컴플라이언스 — NIA 웹접근성 인증(tabindex/aria), 교육부 웹취약점 점검(eval 제거 · try/catch · console.log 정리)</li>
+            <li>관리자 IP 화이트리스트 미들웨어, 일일 통계 자동화(엑셀 + DB 이중 저장)</li>
+          </ul>
+        </div>
+        <div class="tech">
+          <span class="tag primary">Python 2</span>
+          <span class="tag">Django 1.9 + Open edX</span>
+          <span class="tag">Backbone · vis.js</span>
+          <span class="tag">MySQL + MongoDB</span>
+          <span class="tag">Kakao · NICE 본인인증</span>
+          <span class="tag">uWSGI · Nginx</span>
+        </div>
+      </div>
+
+      <!-- ═══════════ Skills section ═══════════ -->
+      <h2 class="h-section">기술 요약</h2>
+
+      <div class="skill-grid">
+
+        <div class="skill-card">
+          <h4>Python · Django</h4>
+          <p>약 6년간 메인 백엔드. Django 1.9 → 5.2 전 버전 경험. ORM · raw SQL · CTE · <code>@rownum</code> 혼용, <code>managed=False</code> 패턴으로 DBA 협업, 결제·정산 도메인 원자성 보장.</p>
+        </div>
+
+        <div class="skill-card">
+          <h4>비동기 · 실시간</h4>
+          <p>Django Channels + Daphne 기반 WebSocket STT 스트리밍, <code>asyncio.Queue</code> sender/receiver gather, <code>database_sync_to_async</code> 동기 ORM 안전 호출.</p>
+        </div>
+
+        <div class="skill-card">
+          <h4>Java · Spring · egovframework</h4>
+          <p>Spring MVC 4 + eGovFramework + MyBatis 표준 SI 스택으로 LMS · 공공 홈페이지 구축. 동적 SQL, Spring Security, AOP, 멀티 모듈 Maven, jasypt, log4j2.</p>
+        </div>
+
+        <div class="skill-card">
+          <h4>AI · ML</h4>
+          <p>gensim Doc2Vec / Item2Vec 하이브리드 추천 · KeyBERT(MMR) · PyTorch Rasch IRT · 5-layer FC 자동 채점 · librosa · scikit-learn(혼동행렬) · Google Vision OCR.</p>
+        </div>
+
+        <div class="skill-card">
+          <h4>배치 / 스케줄링</h4>
+          <p>APScheduler 30+ 잡 · Celery 5 + Redis · django-crontab · Django Management Command 통계 메일 · node-schedule. 환경에 맞게 선택 운영.</p>
+        </div>
+
+        <div class="skill-card">
+          <h4>외부 시스템 연동</h4>
+          <p>Payple · popbill · NICE / Kakao 본인인증 · RTZR Vito STT · DeepL · paramiko · FFmpeg · EOS blockchain · 알림톡 / SMS — 결제 · 금융 · 인증 · 미디어 전반.</p>
+        </div>
+
+        <div class="skill-card">
+          <h4>Data &amp; DB</h4>
+          <p>MySQL · MSSQL · MongoDB 듀얼/트리플 DB. 50+ 테이블 도메인 모델링, 모든 마스터에 *Hist 이력 패턴, polymorphic 매핑(<code>target_info_gb</code>), 동적 SQL.</p>
+        </div>
+
+        <div class="skill-card">
+          <h4>인프라 · 운영</h4>
+          <p>WAF (ModSecurity + nginx) + 자체 LB · gunicorn / Daphne / uWSGI · Docker · PM2 · Jenkins · fabric · NCP gov-cloud. 5년차 운영 시스템에 테스트 도입 + 부채 정리 단독 주도.</p>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="foot">
+    NamSeonw · skatjsdn44@naver.com · 2026-05-13 작성
+  </footer>
+</div>
+
+</body>
+</html>
