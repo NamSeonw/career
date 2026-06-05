@@ -364,8 +364,8 @@
         <p>Django Channels(ASGI) · Daphne · WebSocket · asyncio · Celery 5 + Redis · APScheduler · `database_sync_to_async`</p>
       </div>
       <div class="skill-group">
-        <h4>AI / ML</h4>
-        <p>gensim Doc2Vec/Item2Vec · PyTorch (Rasch IRT · FC) · scikit-learn · librosa / nptdms · Google Vision OCR · KeyBERT(MMR)</p>
+        <h4>AI / ML 인접 (통합·파이프라인)</h4>
+        <p>모델은 ML 팀, 본인은 통합·서빙 — Java↔AI 중계 API(KiceBook) · Celery 비동기 학습 + 평가 어드민(KISTI) · librosa / nptdms 음향 처리 · scikit-learn 평가 산출 · Google Vision OCR</p>
       </div>
       <div class="skill-group">
         <h4>Data &amp; DB</h4>
@@ -423,22 +423,23 @@
             <span class="badge lead">메인 개발자</span>
             <span class="badge">admin 82.9% · user 78.9%</span>
             <span class="badge">3,176 commits</span>
+            <span class="badge">가맹점 200 · 영상 2M/일</span>
           </div>
         </header>
         <div class="pbody">
           <div class="impact">
-            <strong>본사 · 대리점 · 파트너 · 가맹점</strong> 4계층 B2B SaaS를 0 → 1 신규 구축 후 5년간 양 브랜치(admin + user) 전체 커밋의 약 <strong>80% (3,176 / 3,956)</strong> 를 단독 작성. 결제 · 정산 · 디바이스 통신 · 인프라까지 단일 책임으로 운영.
+            <strong>본사 · 대리점 · 파트너 · 가맹점</strong> 4계층 B2B SaaS를 0 → 1 신규 구축 후 5년간 메인 개발자로 운영(개발 이사 직속 보고). 양 브랜치(admin + user) 코드의 약 <strong>80% (3,176 / 3,956)</strong> 를 작성, 단일 개발자 코드베이스 리스크를 인지해 테스트 도입 · 로드맵 가시화 · 신규 백엔드 인수인계로 보완. 가맹점 ~200 · 디바이스 ~1,000대 · <strong>일일 CCTV 영상 ~2,000,000건</strong> · 월 거래액 ~5,000만 원.
           </div>
           <ul class="roles">
-            <li>Django + DRF 기반 admin(본사 백오피스) + user(가맹점·대리점 웹) 풀스택 단독 설계·구현</li>
-            <li><strong>Payple REST API 직접 통합 정기결제</strong> — auth → payment → 결과 분기 → 세금계산서 → 마일리지 차감, 결제 단계별 사용자 정의 예외 + 실패 재처리 로직 구현</li>
+            <li>Django + DRF 기반 admin(본사 백오피스) + user(가맹점·대리점 웹) 양 시스템 설계·구현 (퍼블리셔·디자이너 협업, 초기 어드민 일부 기능은 선임 셋업)</li>
+            <li><strong>Payple REST API 직접 통합 정기결제</strong> — auth → payment → 결과 분기 → 세금계산서 → 마일리지 차감. 결제 단계별 커스텀 예외(<code>PaymentError</code> / <code>PaymentAfterError</code>) + 실패 DB 적재 + traceback 메일 자동 발송, 후속 실패는 payple 자동 취소 보상 처리</li>
             <li><strong>popbill SDK 전자세금계산서/현금영수증 자동 발행</strong>, 대리점 수수료 정산(중복/반복/대상별 할인 분기), <code>round()</code> banker's rounding 회피용 <code>roundUp</code> 직접 구현</li>
-            <li><strong>APScheduler 30+ 배경 잡</strong> — 정기결제, VOD 라이프사이클(원본 → 서비스 → 백업 → 삭제), CCTV 에러 체크, 알림톡, 파트너 바코드</li>
-            <li>외부 디바이스(CCTV / NVR / 현장 PC) 용 <strong>JWT REST API</strong> 단독 설계 — 토큰 발급/검증/리프레시, NVR · FTP · 디바이스 · 영상 · 에러로그 엔드포인트 (SimpleJWT 커스텀 페이로드)</li>
-            <li>paramiko SSH로 NVR/CCTV 디바이스 접속, FFmpeg subprocess 영상 복사·캡처</li>
+            <li><strong>운영 사고 회고</strong> — 1년차 정기결제 미차감 1건 → 조건 분기 보완 + 회귀 가드, 이후 5년 재발 0건. 3년차 메시지 배치 2건 → DB connection 리사이클 + 그룹 부분 실패 수동 판정 로직</li>
+            <li><strong>APScheduler 30+ 배경 잡</strong> (정기결제, VOD 라이프사이클(원본 → 서비스 → 백업 → 삭제), CCTV 에러 체크, 알림톡, 파트너 바코드) — 핵심 잡은 잡 단위 예외 격리 + 실패 로그 DB 적재로 한 잡 실패가 전체를 막지 않도록</li>
+            <li>외부 디바이스(CCTV / NVR / 현장 PC) 용 <strong>JWT REST API</strong> 단독 설계 (SimpleJWT 커스텀 페이로드), paramiko SSH 접속 + FFmpeg subprocess 영상 복사·캡처</li>
             <li><strong>자체 API gateway 도입 (2024)</strong> — admin에서 외부 API 정의를 메타데이터로 등록·매핑·테스트하는 기능 신규 개발</li>
-            <li><strong>WAF 구축 (ModSecurity + nginx) + 자체 LB</strong> 직접 구성 (매니지드 미사용)</li>
-            <li>5년차 운영 시스템에 <strong>Django TestCase 도입 + 부채 정리 단독 주도</strong> — <code>REFACTOR_PROGRESS.md</code> / <code>TEST_PROGRESS.md</code> 로드맵 운영</li>
+            <li>하이브리드 인프라 — nginx + <strong>ModSecurity / OWASP CRS 4.x 운영</strong>(콘텐츠 저장 경로 XSS false positive를 도메인 필드 단위 정밀 예외로 처리) + 자체 LB(매니지드 미사용). MySQL + MSSQL 듀얼 DB, 외부 공유 <strong>50+ 테이블 <code>managed=False</code></strong>로 migration 분리(스키마 소유자: 외부 DBA)</li>
+            <li><strong>운영 3년차(2024-03) Django TestCase 도입</strong> → 5년차 admin 확장 (<code>REFACTOR_PROGRESS</code> / <code>TEST_PROGRESS</code> 로드맵), 린터·컨벤션·알림톡 자발적 도입. 사내 디자이너·퍼블리셔·CS·영업 등 5개 팀 cross-functional 협업 + 신규 백엔드 온보딩</li>
           </ul>
         </div>
         <div class="tech">
@@ -478,9 +479,10 @@
             <li><strong>API 토큰 인증 + 요청 히스토리 전수 기록</strong> — 성공/실패 모두 적재해 통계·디버깅 활용. 확장자 화이트리스트만 검증(MIME 미신뢰)</li>
             <li>TOPIK 시험지 전용 처리기 <code>TopikDocumentProcessor</code> — 앞/뒷면 응답 키 자동 매핑(51_1·51_2·52_1·52_2·53 vs 54)</li>
             <li>OpenCV 전처리 파이프라인 — 영역 검출 · perspective transform · skew 보정 · 템플릿 매칭 · 중복 박스 제거</li>
-            <li>editdistance(Levenshtein) 기반 <strong>CER / WER / Character Accuracy 직접 구현</strong>, 한글 NFC 정규화로 자모 결합 오차 회피</li>
+            <li>editdistance(Levenshtein) 기반 <strong>CER / WER / Character Accuracy 산출</strong>, 한글 NFC 정규화로 자모 결합 오차 회피</li>
             <li>Django Management Command + <code>EmailMultiAlternatives</code> 로 월 2회(1·15일) 사용 통계 이메일 자동 발송 (HTML 인라인 막대그래프)</li>
             <li>PIL 텍스트 회전 렌더링, PDF 입력(<code>pypdfium2</code>), 라이트박스 뷰어(마우스 커서 중심 휠 줌)</li>
+            <li>사내 PM과 의사결정, 특정 학원 클라이언트 요구사항 직접 협의 + API 문서·사용 가이드 작성해 외부 클라이언트에 제공</li>
           </ul>
         </div>
         <div class="tech">
@@ -517,6 +519,7 @@
             <li>디지털 아카이브(한국기독교자료센터) 검색 시스템 — 9개 카테고리 · 동적 SQL 페이징 · PDF 인라인 뷰어</li>
             <li>다중 파일 첨부(List 컬렉션) + 이전/다음 글 네비게이션 공지(Notice) 시스템 단독 신규 개발</li>
             <li>local · local-mac · dev · prod 4환경 분리, jasypt 암호화, log4j2 환경별 설정</li>
+            <li>사내 PM · 디자이너 · 퍼블리셔와 영역 분담 협업 (산출물 기반 백엔드 구현 + 부분 HTML/CSS)</li>
           </ul>
         </div>
         <div class="tech">
@@ -545,7 +548,7 @@
         </header>
         <div class="pbody">
           <div class="impact">
-            LG U+ 의뢰 <strong>실시간 음성 → 텍스트 → 다국어 번역 PoC</strong>를 단독으로 0 → 1 구축. Backend(Django Channels) + Frontend + 외부 API 3종 전부 단독.
+            LG U+ 의뢰 <strong>실시간 음성 → 텍스트 → 다국어 번역 PoC</strong>를 0 → 1 구축. Django Channels 백엔드 + 데모용 프론트엔드 + 외부 API 3종(RTZR/DeepL/Google) 통합을 단독 수행, 사내 PM이 LG U+ 영업팀과 요구사항 조율.
           </div>
           <ul class="roles">
             <li>Django Channels(ASGI) + Daphne 기반 WebSocket 실시간 STT 스트리밍 아키텍처 설계</li>
@@ -554,6 +557,7 @@
             <li>DeepL SDK / Google Translate REST API 동일 인터페이스 통합, radio 단일 선택 + <code>trans_engine</code> 결과 누적 비교</li>
             <li>오디오 청크(8 kHz 16-bit PCM) → WAV 병합 + 첨부파일 등록 파이프라인</li>
             <li><code>database_sync_to_async</code> + <code>F/Coalesce/Concat</code>으로 race-free UPDATE 누적</li>
+            <li>사내 PM과 의사결정, LG U+ 영업팀과 주 1회 회의로 요구사항·모델 비교 보고, 영업팀장 대상 웹 데모 시연</li>
           </ul>
         </div>
         <div class="tech">
@@ -582,15 +586,16 @@
         </header>
         <div class="pbody">
           <div class="impact">
-            음향 AI 학습/평가 플랫폼 메인 백엔드를 단독 담당. <strong>데이터 수집 → 자동 변환 · 검증 · 라벨링 → 원격 GPU 학습 → 결과 시각화</strong> 풀스택 파이프라인 구축.
+            음향 AI 학습/평가 플랫폼의 <strong>웹 백엔드 개발 리더</strong>(7인 팀 1위 contributor 51%). 모델은 사내 ML 팀, 본인은 <strong>데이터 수집 · 검증 · 비동기 처리 · 평가 어드민 · 결과 저장</strong> 풀스택 담당.
           </div>
           <ul class="roles">
             <li>TDMS(NI LabVIEW) → WAV 자동 변환 + librosa 기반 파일 검증(샘플레이트/볼륨/채널/길이) <strong>12종 에러 코드 체계 설계</strong></li>
             <li><strong>Celery 5 + Redis</strong> 로 장시간 AI 학습 비동기 처리, APScheduler 별도 운영으로 10분 주기 모니터링 잡 3종 운영</li>
             <li>분류(Classification) + 소음제거(Noise Reduction) 두 AI 모델 통합 — 모델별 <code>@shared_task</code> 4개로 학습/평가 자동화</li>
             <li>paramiko SSH + subprocess로 원격 GPU 서버 docker 명령 실행 후 <code>output.json</code> 파싱 → DB 적재</li>
-            <li>scikit-learn 기반 Precision / Recall / F1 / Accuracy + macro · weighted average 평가 지표 직접 구현</li>
+            <li>scikit-learn <code>confusion_matrix</code>로 Precision / Recall / F1 / Accuracy(macro · weighted) 산출 — 모델 평가 어드민 페이지 구현</li>
             <li>30 + 47 + 20 view 풀스택 — 모델 / 데이터셋 / 하이퍼파라미터 어드민 UI 단독 구현</li>
+            <li>사내 ML 엔지니어와 Docker 이미지 인터페이스로 협업(모델은 ML 팀), 웹 백엔드 주니어 2명 셋업·트러블슈팅·Django 기술 지원</li>
           </ul>
         </div>
         <div class="tech">
@@ -612,13 +617,14 @@
             <div class="period">2023. 03 ~ 2024. 01 · <strong>10개월</strong></div>
           </div>
           <div class="badges">
-            <span class="badge team">5인 팀 · 288 commits</span>
-            <span class="badge">시험 실시 / 답안 / 성장기록</span>
+            <span class="badge lead">5인 팀 개발 리드</span>
+            <span class="badge">287 commits</span>
+            <span class="badge">응시 2만 · 학교 330</span>
           </div>
         </header>
         <div class="pbody">
           <div class="impact">
-            한국교육과정평가원 K-12 형성평가 — <strong>시험 라이프사이클(출제 → 실시 → 응시 → 채점 → 결과 → 성장기록)</strong> 풀스택 구현. 운영 안정화 단계에 dead code 약 2만 라인 정리 주도.
+            한국교육과정평가원 K-12 형성평가 5인 팀 <strong>개발 리드</strong> — <strong>시험 라이프사이클(출제 → 실시 → 응시 → 채점 → 결과 → 성장기록)</strong> 풀스택 구현. 응시 학생 ~20,000명 · 등록 학교 ~330개. 운영 안정화 단계에 dead code 약 2만 라인 정리 주도.
           </div>
           <ul class="roles">
             <li>28개 평가 도메인 모델 운영 — <strong>모든 마스터에 <code>*Hist</code> 이력 테이블 1:1 매칭</strong> (감사 / 개인정보 변경 추적)</li>
@@ -627,6 +633,7 @@
             <li>QR 코드 학생 로그인 — 시험장 빠른 입장 UX</li>
             <li>오프라인 시험 결과 / 부분점수 엑셀 일괄 업로드(<code>openpyxl</code>) 처리</li>
             <li>2023-11~12월 5차에 걸친 dead code 2만+ 라인 제거, 모듈 rename 등 운영 안정화</li>
+            <li>주니어 2명 Django/Python 기술 지원, 계약 종료 시 후속 참여 멤버에게 시스템 인수인계</li>
           </ul>
         </div>
         <div class="tech">
@@ -663,6 +670,7 @@
             <li>수강 신청 워크플로우 + 자동/수동 승인 + 학습 진척 트래킹</li>
             <li>MyBatis 동적 SQL로 강좌 목록 페이징 — 서브쿼리 + 3-depth 카테고리 동적 concat</li>
             <li>VOD 플레이어 통합(next video, full screen, 외부 영상 미리보기), 강좌 복사 기능</li>
+            <li>9인 팀 리더 부재 상황에서 신규 백엔드 온보딩 + URL·네이밍 컨벤션 제안 도입, 사 측 기획·IT·개발자 직접 협업 + 종료 시 인수인계</li>
           </ul>
         </div>
         <div class="tech">
@@ -689,7 +697,7 @@
         </header>
         <div class="pbody">
           <div class="impact">
-            한국지능정보사회진흥원 데이터 구축 사업용 시나리오 어노테이션 도구를 <strong>풀스택 단독 셋업</strong> 후 4인 협업으로 공동 출시.
+            한국지능정보사회진흥원 데이터 구축 사업용 시나리오 어노테이션 도구를 <strong>4인 팀 개발 리드</strong>로 풀스택 초기 셋업 후 공동 출시.
           </div>
           <ul class="roles">
             <li>Django 4.0 + AbstractBaseUser 커스텀 인증 + 사용자 타입별(worker/checker/manager) 동적 메뉴 트리</li>
@@ -697,6 +705,7 @@
             <li><strong>자체 키보드 네비게이션 JS 라이브러리</strong> 단독 구현 — 셀 간 방향키/엔터 이동, 마우스 없이 작업 가능</li>
             <li>스토리 그래프 데이터 모델링 — <code>TbContext</code>(스크립트 간 인과 m:n) + <code>TbAttributeMapped</code>(polymorphic 매핑)</li>
             <li>2단계 검수 워크플로우(작업자 → 검수자 → 매니저) + 모든 액션 활동 로그 자동 적재</li>
+            <li>Docker 이미지로 팀원 개발 환경 배포, 외부 라벨링 팀 사용법 교육 + 피드백 수집 → PM 협의 → 기능 개선 반영</li>
           </ul>
         </div>
         <div class="tech">
@@ -722,7 +731,7 @@
         </header>
         <div class="pbody">
           <div class="impact">
-            Yes24 작품을 EOS 블록체인에 등록·거래하는 <strong>배치 시스템을 Node.js 기반으로 단독 신규 구축</strong>. NFT 분할 소유(piece) 거래.
+            Yes24 작품을 EOS 블록체인에 등록하고 <strong>작품 조각(piece) 거래를 처리하는 배치 시스템을 Node.js 기반으로 단독 신규 구축</strong> (19 커밋, 본인 100%).
           </div>
           <ul class="roles">
             <li>eosjs SDK + eosjs-ecc로 트랜잭션 작성·서명·broadcast, 사용자 EOS 계정 자동 생성 + 키페어 발급</li>
@@ -731,6 +740,7 @@
             <li>Sequelize transaction + EOS broadcast 원자성 보장 (eventual consistency 회피)</li>
             <li>32개 에러 코드 enum + DB 적재로 사후 분석</li>
             <li>EOS account name 12자 제약 우회 — serial 숫자를 알파벳으로 치환 인코딩</li>
+            <li>사내 PM과 의사결정(Yes24 측 소통은 PM 대행), 회사 서버 배포로 PoC 종료</li>
           </ul>
         </div>
         <div class="tech">
@@ -751,30 +761,28 @@
             <div class="period">2021. 05 ~ 2024. 11 · <strong>3년 6개월 (산발적)</strong></div>
           </div>
           <div class="badges">
-            <span class="badge solo">단독 100% (153/153)</span>
-            <span class="badge">AI / ML</span>
+            <span class="badge solo">중계 API 단독 (153 commits)</span>
+            <span class="badge">Java ↔ AI 중계</span>
           </div>
         </header>
         <div class="pbody">
           <div class="impact">
-            초·중등 학생 대상 AI 도서 추천 백엔드를 <strong>단독 풀스택 개발</strong>. 하이브리드 추천 + IRT + 자동 채점 모델까지 자체 구축.
+            기존 Java KiceBook과 사내 AI 팀 사이 <strong>통신 중계 + AI 팀 모델의 Django 통합·학습 배치 운영을 단독 담당</strong>. AI 모델 자체는 AI 팀, 본인은 통합·서빙·운영 책임.
           </div>
           <ul class="roles">
-            <li><strong>Doc2Vec(콘텐츠) + Item2Vec(협업) + CategoryVector 하이브리드 추천</strong> 직접 구현 — alpha · beta 게인 조합</li>
-            <li>gensim 학습 파이프라인 + <code>CallbackAny2Vec</code> 콜백으로 epoch 손실 모니터링 + best model 자동 저장</li>
-            <li>학년별 분리 모델 운영 (학생 3 / 4 / 5 / 6 + 교사 t3~t6), 일자별 모델 버전 관리</li>
-            <li>KeyBERT 스타일 키워드 추출 직접 구현 — MMR + Max Sum Similarity로 다양성 최적화</li>
-            <li>PyTorch <strong>Rasch IRT 모델</strong> (Bias / Beta 분리)로 문항 난이도 + 사용자 능력 추정, 5-layer FC 자동 채점</li>
-            <li>한국어 NLP — mecab-ko · hanja · Levenshtein, DRF + threading 비동기 학습, NAVER 정부 클라우드 운영</li>
+            <li>기존 Java KiceBook ↔ 사내 AI 팀 사이 통신을 위한 <strong>Python Django + DRF 중계 API 레이어 단독 설계·구축</strong> (Doc2Vec / Item2Vec / IRT 등 AI 모델은 AI 팀 담당)</li>
+            <li>AI 팀 모델 코드를 Django에 머지 + <strong>학습 배치 운영</strong> (새벽 자동 학습, 학습 결과를 날짜별 pickle 파일로 저장), 관리자가 admin에서 날짜별 모델 선택·변경 가능하도록 설계</li>
+            <li>학생 동시 접속(수업시간) 응답 지연 → 모델 일관성 위해 worker=1 유지 + 추천 결과를 DB에 사전 적재(<code>ai_data_to_db</code>)해 서빙은 DB 조회만으로 응답, worker 증설 없이 응답 속도 확보</li>
+            <li>추천 모델 객체 직렬화 오버헤드가 응답 지연 원인 → pickle 파일로 영속화 + 워커 부팅 시 1회 로드(요청마다 역직렬화 제거), NAVER 정부 클라우드(<code>gov-ntruss.com</code>) 환경 분기 운영</li>
+            <li>본 업무(QuickFinder) 병행하여 산발적 작업, 사내 다른 개발자에게 시스템 인수인계</li>
           </ul>
         </div>
         <div class="tech">
           <span class="tag primary">Python</span>
           <span class="tag">Django 2.2 · DRF</span>
-          <span class="tag">gensim 4</span>
-          <span class="tag">PyTorch</span>
-          <span class="tag">scikit-learn</span>
-          <span class="tag">mecab-ko · hanja</span>
+          <span class="tag">MySQL · SQLAlchemy · PyMySQL</span>
+          <span class="tag">gunicorn</span>
+          <span class="tag">multiprocessing / threading</span>
           <span class="tag">NCP gov-cloud</span>
         </div>
       </div>
@@ -796,7 +804,7 @@
             국가평생교육진흥원 K-MOOC의 <strong>자체 어드민 + Open edX 포크 LMS</strong> 두 거대 코드베이스를 양방향 풀스택으로 작업.
           </div>
           <ul class="roles">
-            <li><strong>강좌 품질 검수 시스템 모듈 단독 구축</strong> — 12 DB 모델 · 10단계 워크플로우 · 4역할 권한 분기 · django-crontab 자동 메일</li>
+            <li><strong>강좌 품질 검수 시스템 모듈</strong> — 사수가 설계한 DB(12개 모델)·루브릭 위에서 10단계 워크플로우 · 4역할 권한 분기 · django-crontab 자동 메일을 본인이 구현 (코드 리뷰는 사수가 진행)</li>
             <li>검수위원 자동 배정 알고리즘 — 이해상충 회피(본인 기관 제외) + 부하 분산(미배정 위원 우선)</li>
             <li>카카오 SDK + NICE 본인인증 풀스택 통합 — 회원가입/계정/이메일 찾기 3개 시나리오, 단일 인증 fallback, 전화번호 <code>pbkdf2_sha256</code> 단방향 해싱</li>
             <li>AI 강좌 이수체계도 신규 모듈 풀스택 (어드민 CRUD + LMS <code>vis.js</code> 그래프 렌더링)</li>
@@ -804,6 +812,7 @@
             <li>학점은행 외부 REST API (<code>cb.kmooc.kr</code>) 연동, Studio CMS에 한국형 강좌 분류 체계 신규 추가</li>
             <li>공공기관 컴플라이언스 — NIA 웹접근성 인증(tabindex/aria), 교육부 웹취약점 점검(eval 제거 · try/catch · console.log 정리)</li>
             <li>관리자 IP 화이트리스트 미들웨어, 일일 통계 자동화(엑셀 + DB 이중 저장)</li>
+            <li>신입 백엔드로 시니어 사수와 영역 분담(사수: 루브릭·DB 설계), 중도 퇴사자 후임 신입에게 셋업·Docker·Vagrant 전수</li>
           </ul>
         </div>
         <div class="tech">
@@ -837,8 +846,8 @@
         </div>
 
         <div class="skill-card">
-          <h4>AI · ML</h4>
-          <p>gensim Doc2Vec / Item2Vec 하이브리드 추천 · KeyBERT(MMR) · PyTorch Rasch IRT · 5-layer FC 자동 채점 · librosa · scikit-learn(혼동행렬) · Google Vision OCR.</p>
+          <h4>AI · ML 인접 (통합 · 파이프라인)</h4>
+          <p>모델은 ML 팀이 담당, 본인은 통합 · 서빙 · 운영. Java↔AI 중계 API(KiceBook) · Celery 비동기 학습 + 평가 어드민(KISTI) · librosa / nptdms 음향 검증 · scikit-learn 평가 산출 · Google Vision OCR 파이프라인.</p>
         </div>
 
         <div class="skill-card">
@@ -858,7 +867,7 @@
 
         <div class="skill-card">
           <h4>인프라 · 운영</h4>
-          <p>WAF (ModSecurity + nginx) + 자체 LB · gunicorn / Daphne / uWSGI · Docker · PM2 · Jenkins · fabric · NCP gov-cloud. 5년차 운영 시스템에 테스트 도입 + 부채 정리 단독 주도.</p>
+          <p>nginx + ModSecurity / OWASP CRS 4.x 운영 · 자체 LB(매니지드 미사용) · gunicorn / Daphne / uWSGI · Docker · PM2 · Jenkins · fabric · NCP gov-cloud. 운영 3년차에 테스트 도입 → 5년차 admin 확장 + 부채 정리.</p>
         </div>
 
       </div>
@@ -867,7 +876,7 @@
   </div>
 
   <footer class="foot">
-    NamSeonw · skatjsdn44@naver.com · 2026-05-13 작성
+    NamSeonw · skatjsdn44@naver.com · 2026-05-13 작성 · 2026-06-05 갱신
   </footer>
 </div>
 
